@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>맛집 상세 - 울산味</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="detail-page">
+    <!-- 헤더 -->
+    <header class="detail-header">
+        <button class="back-btn" onclick="history.back()">← 뒤로</button>
+        <button class="save-btn-header" id="saveDetailBtn">❤️</button>
+    </header>
+
+    <!-- 맛집 이미지 갤러리 -->
+    <section class="image-gallery" id="imageGallery">
+        <!-- JavaScript로 동적 생성 -->
+    </section>
+
+    <!-- 맛집 정보 -->
+    <main class="detail-content">
+        <section class="restaurant-info">
+            <div class="info-header">
+                <h1 id="restaurantName">맛집 이름</h1>
+                <div class="rating-badge">
+                    <span class="star">⭐</span>
+                    <span id="restaurantRating">4.5</span>
+                </div>
+            </div>
+            <div class="info-tags">
+                <span class="tag" id="categoryTag">카테고리</span>
+                <span class="tag distance-tag">
+                    <span>📍</span>
+                    <span id="distanceTag">500m</span>
+                </span>
+            </div>
+            <p class="description" id="description">맛집 설명이 여기에 표시됩니다.</p>
+        </section>
+
+        <!-- 상세 정보 -->
+        <section class="detail-info">
+            <div class="info-item">
+                <span class="info-icon">📍</span>
+                <div class="info-text">
+                    <strong>주소</strong>
+                    <p id="address">주소 정보</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">📞</span>
+                <div class="info-text">
+                    <strong>전화번호</strong>
+                    <p id="phone">전화번호</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">🕐</span>
+                <div class="info-text">
+                    <strong>영업시간</strong>
+                    <p id="hours">영업시간</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">💰</span>
+                <div class="info-text">
+                    <strong>가격대</strong>
+                    <p id="priceRange">가격대</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 메뉴 -->
+        <section class="menu-section">
+            <h2>대표 메뉴</h2>
+            <div class="menu-list" id="menuList">
+                <!-- JavaScript로 동적 생성 -->
+            </div>
+        </section>
+
+        <!-- 리뷰 섹션 -->
+        <section class="review-section">
+            <div class="review-header">
+                <h2>리뷰 <span id="reviewCount">(0)</span></h2>
+                <button class="write-review-btn" id="writeReviewBtn">✏️ 리뷰 작성</button>
+            </div>
+            <div class="review-stats">
+                <div class="rating-overview">
+                    <div class="rating-number" id="avgRating">4.5</div>
+                    <div class="star-display">⭐⭐⭐⭐⭐</div>
+                </div>
+                <div class="rating-bars" id="ratingBars">
+                    <!-- JavaScript로 동적 생성 -->
+                </div>
+            </div>
+            <div class="review-list" id="reviewList">
+                <!-- JavaScript로 동적 생성 -->
+            </div>
+        </section>
+    </main>
+
+    <!-- 리뷰 작성 모달 -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content review-modal">
+            <div class="modal-header">
+                <h2>리뷰 작성</h2>
+                <button class="close-btn" id="closeReviewModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="rating-input">
+                    <label>평점을 선택하세요</label>
+                    <div class="star-rating" id="starRating">
+                        <button class="star-btn" data-rating="1">⭐</button>
+                        <button class="star-btn" data-rating="2">⭐</button>
+                        <button class="star-btn" data-rating="3">⭐</button>
+                        <button class="star-btn" data-rating="4">⭐</button>
+                        <button class="star-btn" data-rating="5">⭐</button>
+                    </div>
+                </div>
+                <div class="review-input">
+                    <label>리뷰 내용</label>
+                    <textarea id="reviewText" placeholder="맛집에 대한 경험을 공유해주세요..." rows="5"></textarea>
+                </div>
+                <button class="submit-review-btn" id="submitReviewBtn">리뷰 등록</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="detail.js"></script>
+</body>
+</html>
+
+
+
